@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"errors"
 	"strings"
+	"time"
 
 	_ "github.com/ncruces/go-sqlite3/driver"
 )
@@ -122,6 +123,38 @@ func (s *sqliteStorage) migrate() error {
 		if _, err := s.db.Exec(stmt); err != nil {
 			return err
 		}
+	}
+
+	// Initialize root node and boot URIs
+	return s.initializeData()
+}
+
+// initializeData creates the root node and boot URIs if database is empty.
+func (s *sqliteStorage) initializeData() error {
+	// Check if root node exists
+	row := s.db.QueryRow("SELECT uuid FROM nodes WHERE uuid = ?", RootNodeUUID)
+	var existingUUID string
+	err := row.Scan(&existingUUID)
+
+	if err == nil {
+		// Root node already exists, data is initialized
+		return nil
+	}
+	if err != sql.ErrNoRows {
+		return err
+	}
+
+	// Create root node
+	now := time.Now().Unix()
+	if _, err := s.db.Exec(
+		"INSERT INTO nodes (uuid, content, created_at, updated_at, last_accessed_at) VALUES (?, ?, ?, ?, ?)",
+		RootNodeUUID,
+		"",
+		now,
+		now,
+		now,
+	); err != nil {
+		return err
 	}
 
 	return nil

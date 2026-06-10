@@ -27,7 +27,7 @@ func TestIntegration_SQLite(t *testing.T) {
 	}
 
 	// alias
-	if err := svc.AddAlias("default://root/alias", root, 3, "a"); err != nil {
+	if err := svc.AddAlias("core://root/alias", root, 3, "a"); err != nil {
 		t.Fatalf("AddAlias sqlite failed: %v", err)
 	}
 
@@ -42,7 +42,7 @@ func TestIntegration_SQLite(t *testing.T) {
 	}
 
 	// delete
-	if err := svc.DeleteMemory("default://root/alias"); err != nil {
+	if err := svc.DeleteMemory("core://root/alias"); err != nil {
 		t.Fatalf("DeleteMemory alias sqlite failed: %v", err)
 	}
 	if err := svc.DeleteMemory(root); err != nil {

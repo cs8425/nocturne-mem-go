@@ -43,7 +43,7 @@ func TestCreateReadUpdateDelete_WithMock(t *testing.T) {
 	}
 
 	// Alias
-	alias := "default://root/alias"
+	alias := "core://root/alias"
 	if err := svc.AddAlias(alias, uri, 7, "alias"); err != nil {
 		t.Fatalf("AddAlias failed: %v", err)
 	}

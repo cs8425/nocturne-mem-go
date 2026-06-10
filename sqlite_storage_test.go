@@ -44,7 +44,7 @@ func TestMemoryServiceCRUD(t *testing.T) {
 		t.Fatalf("expected updated content, got %q", view.Content)
 	}
 
-	aliasURI := "default://root/alias"
+	aliasURI := "core://root/alias"
 	if err := svc.AddAlias(aliasURI, rootURI, 5, "alias"); err != nil {
 		t.Fatal(err)
 	}

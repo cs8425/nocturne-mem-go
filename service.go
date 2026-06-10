@@ -17,15 +17,13 @@ func NewMemoryService(storage Storage) MemoryService {
 	return &sqliteService{storage: storage}
 }
 
-const defaultDomain = "default"
-
 func parseURI(uri string) (string, string) {
 	if idx := strings.Index(uri, "://"); idx >= 0 {
 		domain := uri[:idx]
 		path := strings.Trim(uri[idx+3:], "/")
 		return domain, path
 	}
-	return defaultDomain, strings.Trim(uri, "/")
+	return DefaultDomain, strings.Trim(uri, "/")
 }
 
 func joinPath(parent, child string) string {
@@ -361,7 +359,7 @@ func (s *sqliteService) SearchMemory(query, domain string, limit int) ([]*Search
 
 func buildURI(domain, path string) string {
 	if domain == "" {
-		domain = defaultDomain
+		domain = DefaultDomain
 	}
 	return fmt.Sprintf("%s://%s", domain, strings.Trim(path, "/"))
 }
