@@ -1,6 +1,7 @@
 package nocturnemem
 
 import (
+	"database/sql"
 	"errors"
 	"strings"
 	"sync"
@@ -43,7 +44,7 @@ func (m *mockStorage) GetPath(domain, path string) (*PathRecord, error) {
 	defer m.mu.Unlock()
 	rec, ok := m.paths[makeKey(domain, path)]
 	if !ok {
-		return nil, errors.New("sql: no rows in result set")
+		return nil, sql.ErrNoRows
 	}
 	// return copy
 	c := *rec
@@ -55,7 +56,7 @@ func (m *mockStorage) GetNode(uuid string) (*Node, error) {
 	defer m.mu.Unlock()
 	n, ok := m.nodes[uuid]
 	if !ok {
-		return nil, errors.New("sql: no rows in result set")
+		return nil, sql.ErrNoRows
 	}
 	c := *n
 	return &c, nil
@@ -66,7 +67,7 @@ func (m *mockStorage) GetEdge(id int64) (*Edge, error) {
 	defer m.mu.Unlock()
 	e, ok := m.edges[id]
 	if !ok {
-		return nil, errors.New("sql: no rows in result set")
+		return nil, sql.ErrNoRows
 	}
 	c := *e
 	return &c, nil
