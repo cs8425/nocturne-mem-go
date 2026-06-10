@@ -108,3 +108,9 @@ svc.DeleteMemory(child)
 ## LLM Tool Definitions
 
 See `llm_tools_schema.md` for how to expose MemoryService APIs as LLM tool calls.
+
+## Acknowledgments
+
+This Go implementation is based on the original [Nocturne Memory](https://github.com/Dataojitori/nocturne_memory) project, which provides a comprehensive hierarchical memory system for LLM agents. The original project showcases an innovative approach to memory organization with version control, disclosure-based retrieval, and semantic grouping.
+
+We gratefully acknowledge the original project's design and architecture, which informed the structure of this Go rewrite.

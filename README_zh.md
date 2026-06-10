@@ -108,3 +108,9 @@ svc.DeleteMemory(child)
 ## LLM Tool 定義
 
 見 `llm_tools_schema.md` 了解如何將 MemoryService API 定義為 LLM tool calls。
+
+## 感謝
+
+本 Go 版本實作基於原始專案 [Nocturne Memory](https://github.com/Dataojitori/nocturne_memory)，該專案為 LLM agents 提供了全面的階層化記憶系統。原始專案展示了一種創新的記憶組織方法，包括版本控制、揭露層級檢索和語義分組。
+
+我們感謝原始專案的設計和架構，這些對本次 Go 版本的重寫有很大的啟發。
