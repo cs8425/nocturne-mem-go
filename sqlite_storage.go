@@ -148,8 +148,12 @@ func (s *sqliteStorage) GetNode(uuid string) (*Node, error) {
 func (s *sqliteStorage) GetEdge(id int64) (*Edge, error) {
 	row := s.db.QueryRow("SELECT id, parent_uuid, child_uuid, name, priority, disclosure FROM edges WHERE id = ?", id)
 	var edge Edge
-	if err := row.Scan(&edge.ID, &edge.ParentUUID, &edge.ChildUUID, &edge.Name, &edge.Priority, &edge.Disclosure); err != nil {
+	var parentUUID sql.NullString
+	if err := row.Scan(&edge.ID, &parentUUID, &edge.ChildUUID, &edge.Name, &edge.Priority, &edge.Disclosure); err != nil {
 		return nil, err
+	}
+	if parentUUID.Valid {
+		edge.ParentUUID = parentUUID.String
 	}
 	return &edge, nil
 }
@@ -346,7 +350,7 @@ func (s *sqliteStorage) ListGlossary(nodeUUID string) ([]string, error) {
 }
 
 func (s *sqliteStorage) Search(query, domain string, limit int) ([]*SearchResult, error) {
-	var args []interface{}
+	var args []any
 	where := "WHERE 1 = 1"
 	if domain != "" {
 		where += " AND p.domain = ?"
