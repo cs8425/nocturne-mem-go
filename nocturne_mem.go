@@ -1,9 +1,5 @@
 package nocturnemem
 
-// NOTE: Go package names cannot contain hyphens, so the module path is
-// "nocturne-mem" while package declarations use the valid identifier
-// "nocturnemem".
-
 // MemoryService defines the core operations for Nocturne Memory.
 type MemoryService interface {
 	CreateMemory(parentURI, content string, priority int, disclosure, title string) (string, error)
